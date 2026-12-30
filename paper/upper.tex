@@ -1,0 +1,232 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools,newtxtext,newtxmath,microtype}
+\usepackage[top=25mm,bottom=25mm,left=28mm,right=28mm,headheight=15pt]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{fancyhdr}
+\definecolor{ink}{HTML}{163451}
+\definecolor{teal}{HTML}{00655D}
+\usepackage[colorlinks=true,linkcolor=teal,citecolor=teal,urlcolor=teal,
+ pdftitle={Few exceptions to the integer-square representation of Erdos},
+ pdfauthor={Juan Camilo Osorio-Oviedo}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Integer-square representations}}
+\fancyhead[R]{\small\color{ink}J.\,C. Osorio-Oviedo}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parskip}{1.5pt}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\sect}[1]{\section[#1]{\color{ink}#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\color{teal}\small\textsc{Research note \enspace / \enspace Number theory}}\par
+\vspace{8pt}
+{\LARGE\bfseries\color{ink} Few exceptions to the integer-square\\[2pt]representation of Erd\H{o}s\par}
+\vspace{9pt}
+{\large Juan Camilo Osorio-Oviedo\par}
+\vspace{3pt}
+{\small 30 December 2026 \quad$\cdot$\quad AI assistance disclosed at the end\par}
+\end{center}
+
+\begin{abstract}
+In any interval of $H$ consecutive positive integers, at most
+$O(H\exp(-c\sqrt{\log H}))$ have no representation $ak^2+b$ with integers
+$a\ge2$, $k\ge3$ and $1\le b<k$, for an absolute $c>0$.
+This also bounds the exceptions with the more permissive lower endpoints
+$a\ge1$, $k\ge2$, $b\ge0$. We group bases by a large prime factor.
+Conditioned on the small moduli, each group's second moment is bounded by
+a constant times its first. A truncated product converts this estimate
+into a nonnegative test of short enough period term by term.
+\end{abstract}
+
+\sect{The question}
+Erd\H{o}s \cite[problem 3, p.~68]{E} asked an eventual representation
+question for integer bases and reported a computational search by Selfridge
+and Wagstaff. In the modern formulation \cite{FC}, does every sufficiently
+large integer admit a representation
+\[
+ n=ak^2+b,\qquad a\ge1,\quad k\ge2,\quad 0\le b<k
+ \tag{1}
+\]
+with integers $a,k,b$? In the prime-base problem, the preprint of Howe,
+Huffman, Kohlmeyer and Kruer \cite[Theorem 1.1]{H} gives order $X/\log X$
+for the number of exceptions in $(X,2X]$. An exception to (1) is an
+exception for prime bases as well. The converse fails at $35=2\cdot4^2+3$.
+
+Zeraoulia \cite[Theorem 3.2 and \S8]{Z} describes the exceptions to (1)
+as closed barriers for the function taking $t$ to the square root of its
+largest square divisor, with value zero for squarefree $t$. He reports
+examples beyond $10^{13}$. A general density criterion for variable widths
+appears in \cite{D}. Erd\H{o}s suggested a bound $X^\theta$ for the
+number of exceptions below $X$, possibly for every fixed $\theta>0$.
+The estimate below saves every fixed power of $\log X$ but falls short of
+a fixed power of $X$. It leaves open whether the set of exceptions is infinite.
+
+\begin{theorem}\label{thm}
+Let $I$ consist of $H\ge2$ consecutive positive integers. The number of
+$n\in I$ with no representation
+\[
+ n=ak^2+b,\qquad a\ge2,\quad k\ge3,\quad 1\le b<k
+ \tag{2}
+\]
+in integers is $O(H\exp(-\sqrt{\log H}/1600))$, uniformly in the
+position of $I$. The same bound holds for exceptions to (1).
+\end{theorem}
+
+We prove the stronger estimate with the strict lower endpoints to avoid
+any dependence on endpoint conventions in the original printing.
+All logarithms are natural.
+
+\sect{Grouping the bases}
+Let $M$ be a large integer, $\PP$ the primes $M^4<p\le M^5$, and
+$h_M=\sum_{m\le M}1/m$, where positive indices are understood. Put
+\[
+ B_{p,m}(n)=\mathbf1_{\{0<n\bmod (pm)^2<pm\}},\qquad
+ Z_p=\sum_{m\le M} B_{p,m},\qquad \lambda_p=h_M/p .
+\]
+For $n\ge 2M^{12}$ a positive $Z_p(n)$ supplies (2), since
+$(pm)^2\le M^{12}$.
+
+Write $D=\lcm(1,\ldots,M)^2$. In an auxiliary probability space choose
+$n$ uniformly modulo $D\prod_{p\in\PP}p^2$. Write $\E_*$ for expectation
+and $\E_s$ for expectation conditional on $n\equiv s\bmod D$.
+The Chinese remainder theorem makes the $Z_p$ independent under
+$\E_s$ for every $s$. All bounds below are uniform in $s$.
+
+\begin{lemma}\label{mom}
+For $M$ sufficiently large and every $p\in\PP$,
+\[
+ \tfrac12\lambda_p \le \E_s Z_p\le 2\lambda_p,\qquad
+ \E_s Z_p^2\le 7\lambda_p .
+\]
+\end{lemma}
+\begin{proof}
+Write $r=n\bmod p^2$. Since $pm<p^2$, the event $B_{p,m}=1$
+is equivalent to $1\le r<pm$ and $r\equiv s\bmod m^2$.
+Indeed $p$ and $m$ are coprime, and the two conditions give
+$(pm)^2\mid n-r$. The variable $r$ is uniform on $[0,p^2)\cap\mathbb Z$.
+Counting the indicated residues gives
+\[
+ \E_s Z_p=h_M/p+O(M/p^2).
+\]
+For two indices $m,l\le M$, the joint condition on $r$ has upper
+endpoint $p\min(m,l)$ and one congruence modulo $\lcm(m,l)^2$. Thus
+\[
+ \E_s Z_p^2\le
+ \frac1p\sum_{m,l\le M}\frac{\min(m,l)}{\lcm(m,l)^2}
+ +\frac{M^2}{p^2}.
+\]
+For $m\le l$ put $g=\gcd(m,l)$, $m=gu$, $l=gv$. The summand becomes
+$1/(guv^2)$. Removing the coprimality restriction bounds the double
+sum by
+\[
+ 2\sum_{v\le M}\frac1{v^2}\sum_{u\le v}\frac1u
+       \sum_{g\le M/v}\frac1g
+ \le 2h_M\sum_{v\ge1}\frac{1+\log v}{v^2}\le 6h_M .
+\]
+The last inequality follows by the integral test. Since $p>M^4$, the
+error terms are smaller than the available margins.
+\end{proof}
+
+\sect{Truncation and transfer}
+Put $t=1/16$, $R=\lceil\log M\rceil$, and set
+\[
+ P=\prod_{p\in\PP}(1-tZ_p),\qquad
+ Q=\sum_{\substack{J\subseteq\PP\\|J|\le R}}
+           (-t)^{|J|}\prod_{p\in J} Z_p .
+\]
+The key point is that $Q^2$ is nonnegative everywhere and equals one
+if all $Z_p$ vanish. Individual factors of $P$ may be negative.
+
+By Lemma~\ref{mom},
+\[
+ \E_s(1-tZ_p)^2\le1-\lambda_p/32,\qquad
+ \E_s(1+2tZ_p)^2\le1+\lambda_p .
+\]
+Write $\Lambda=\sum_{p\in\PP}\lambda_p$. Mertens' theorem on the sum of
+reciprocals of primes \cite{M} gives
+\[
+ \Lambda=(\log(5/4)+o(1))\log M,\qquad
+ \tfrac15\log M\le\Lambda\le\tfrac14\log M
+\]
+for large $M$. Conditional independence gives $\E_s P^2\le e^{-\Lambda/32}$.
+Moreover all $Z_p$ are nonnegative, so the omitted terms satisfy
+\[
+ |P-Q|\le 2^{-R}\prod_{p\in\PP}(1+2tZ_p).
+\]
+Squaring, taking conditional expectations and then averaging over $s$
+yields
+\setcounter{equation}{2}
+\begin{equation}\label{aux}
+ \E_* Q^2\le 2e^{-\Lambda/32}+2\cdot4^{-R}e^\Lambda
+ \ll M^{-1/160}.
+\end{equation}
+
+Let $\E_I$ denote the uniform average on $I$. To compare it with
+$\E_*$, expand $Q^2$ into products of at most $2R$ indicators
+$B_{p,m}$. Each product takes values in $[0,1]$ and has a period
+dividing the auxiliary modulus, namely the least common multiple of
+the constituent $(pm)^2$. This period is at most $M^{24R}$.
+Partitioning $I$ into full periods and a remainder bounds the difference
+of the two averages for this product by $M^{24R}/H$.
+
+There are at most $M^6$ pairs $(p,m)$. Hence the sum of the absolute
+coefficients of the expanded $Q^2$ is at most
+$(\sum_{j=0}^R M^{6j})^2\le4M^{12R}$. Consequently
+\[
+ \left|\E_I Q^2-\E_* Q^2\right|\le 4M^{36R}/H .
+\]
+Now take $M=\lfloor\exp(\sqrt{\log H}/10)\rfloor$. As $H$ grows,
+$M^{36R}=H^{0.36+o(1)}$. At most $2M^{12}$ positive integers must
+be set aside before a hit guarantees (2). Using \eqref{aux}, the number
+of exceptions is at most
+\[
+ 2M^{12}+H\E_I Q^2
+ \ll M^{12}+H M^{-1/160}+M^{36R}
+ \ll H\exp(-\sqrt{\log H}/1600).
+\]
+The bounded range of $H$ is absorbed in the absolute constant. This proves
+Theorem~\ref{thm}. \hfill$\square$
+
+\paragraph{Authorship and verification.}
+Juan Camilo Osorio-Oviedo directed the research. OpenAI Codex developed
+the argument and drafted this note. A separate AI reviewer examined the
+proof. No human mathematical review is claimed. The analytical argument
+is independent of finite searches and is not formalized in Lean.
+
+\begin{thebibliography}{9}
+\bibitem{D}
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/erdos-676-square-density/proof.md}{The density criterion for square moduli},
+\href{https://itsdavis.com/}{Cinna Davis} (project curator), \emph{Solved conjectures}, Theorems 1 and 2.
+\bibitem{E}
+P.~Erd\H{o}s,
+\href{https://old.renyi.hu/~p_erdos/1979-22.pdf\#page=2}{Some unconventional problems in number theory},
+\emph{Mathematics Magazine} \textbf{52} (1979), 67--70.
+\bibitem{FC}
+The Formal Conjectures Authors,
+\href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/676.lean}{Erd\H{o}s problem 676},
+\texttt{variants.selfridge\_wagstaff}, Lean statement.
+\bibitem{H}
+W.~Howe, G.~Huffman, J.~Kohlmeyer and L.~Kruer,
+\href{https://hexagonmath.org/pdf/2611.00750v1}{Infinitely many exceptions to a prime-square representation problem of Erd\H{o}s},
+Hexagon 2611.00750v1 (2026).
+\bibitem{M}
+F.~Mertens,
+\href{https://doi.org/10.1515/crll.1874.78.46}{Ein Beitrag zur analytischen Zahlentheorie},
+\emph{J. Reine Angew. Math.} \textbf{78} (1874), 46--62.
+\bibitem{Z}
+R.~Zeraoulia,
+\href{https://doi.org/10.5281/zenodo.21560330}{Barrier reformulations and computational progress on an Erd\H{o}s representation problem},
+Zenodo preprint (2026), version 1.
+\end{thebibliography}
+\end{document}
